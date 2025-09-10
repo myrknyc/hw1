@@ -170,6 +170,12 @@ export default class PlaylisterController {
             this.model.setListNameBeingChanged(false, id);
             this.model.renameCurrentList(event.target.value);//, id);
         }
+
+        document.getElementById("copy-playlist-button-" + id).onmousedown = (event) => 
+        {
+            this.ignoreParentClick(event);
+            this.model.copyPlaylist(id);
+        }
     }
 
     /**

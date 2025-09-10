@@ -41,6 +41,7 @@ export default class PlaylisterView {
         let textInput = playlistCard.querySelector("#playlist-card-text-input-");
         textInput.id += newList.id;
 
+        playlistCard.querySelector('input[id^="copy-playlist-button-"]').id += newList.id; //give the copy an ID
         playlistCard.querySelector('input[id^="delete-list-button-"]').id += newList.id;
 
         playlistCard.hidden = false;

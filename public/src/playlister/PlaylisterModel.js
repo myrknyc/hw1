@@ -514,7 +514,7 @@ export default class PlaylisterModel {
                             this.confirmDialogOpen, this.tps.hasTransactionToDo(), this.tps.hasTransactionToUndo());
         }
     }
-
+    //add new playlist method
     addNewPlayList()
     {
         let newList = this.addNewList("Untitled", []); // create new lists to playlist builder  
@@ -525,5 +525,30 @@ export default class PlaylisterModel {
         this.view.updateStatusBar(this.hasCurrentList(), newList.name);
         this.view.updateToolbarButtons(this.hasCurrentList(), 
                             this.confirmDialogOpen, this.tps.hasTransactionToDo(), this.tps.hasTransactionToUndo());
-    }   
+    }  
+    
+    copyPlaylist(id)
+    {
+        const src = this.getPlaylist(id); //get the playlist we want to copy
+        if (!src)
+            return;
+
+        const songs = [];
+        for(let i=0; i<src.songs.length; i++)
+        {
+            const s = src.songs[i];
+            songs.push(new PlaylistSongPrototype(s.title, s.artist, s.youTubeId));
+        }
+
+        let name = src.name + " (Copy)";
+        const newList = this.addNewList(name, songs);
+        this.selectList(newList); // select the list made     
+        this.view.clearWorkspace(); 
+        this.tps.clearAllTransactions();
+        this.saveLists; // save
+        this.view.updateStatusBar(this.hasCurrentList(), newList.name);
+        this.view.updateToolbarButtons(this.hasCurrentList(), 
+                            this.confirmDialogOpen, this.tps.hasTransactionToDo(), this.tps.hasTransactionToUndo());
+    
+    }
 }

@@ -50,6 +50,10 @@ export default class PlaylisterController {
            // this.model.unselectAll();
             this.model.unselectCurrentList();
         }
+        //Handler for Add Playlist
+        document.getElementById("add-playlist-button").onmousedown = (event) => {
+            this.model.addNewPlayList();
+        }
     }
 
     /**

@@ -129,6 +129,7 @@ export default class PlaylisterView {
         this.disableButton('undo-button');
         this.disableButton('redo-button');
         this.disableButton('close-button');
+        
     }
 
     /**
@@ -264,6 +265,7 @@ export default class PlaylisterView {
     updateToolbarButtons(hasCurrentList, isConfirmDialogOpen, hasTransactionToDo, hasTransactionToUndo) {
         this.enableButton("close-button");
         this.enableButton("add-song-button");
+        this,this.enableButton("add-playlist-button");
         if (!hasTransactionToUndo) {
             this.disableButton("undo-button");
         }

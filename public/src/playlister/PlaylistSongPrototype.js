@@ -15,11 +15,13 @@ export default class PlaylistSongPrototype {
      * @param {string} initTitle The song title.
      * @param {string} initArtist The song artist.
      * @param {string} initYouTubeId The YouTube id for the song as it would appear in a link.
+     * @param {string} initDate //The date of song
      */
-    constructor(initTitle, initArtist, initYouTubeId) {
+    constructor(initTitle, initArtist, initYouTubeId, initDate) {
         this.title = initTitle;
         this.artist = initArtist;
         this.youTubeId = initYouTubeId;
+        this.date = initDate;
     }
 
     /**

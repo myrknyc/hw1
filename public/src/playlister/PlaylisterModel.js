@@ -40,6 +40,8 @@ export default class PlaylisterModel {
 
         // PREVENTS LOADING THE WRONG LIST NAME IN THE STATUS BAR
         this.listNameBeingChanged = false;
+
+        this.redoList = []; //redo array
     }
 
     /**
@@ -512,4 +514,16 @@ export default class PlaylisterModel {
                             this.confirmDialogOpen, this.tps.hasTransactionToDo(), this.tps.hasTransactionToUndo());
         }
     }
+
+    addNewPlayList()
+    {
+        let newList = this.addNewList("Untitled", []); // create new lists to playlist builder  
+        this.selectList(newList); // select the list made     
+        this.view.clearWorkspace(); 
+        this.tps.clearAllTransactions();
+        this.saveLists; // save
+        this.view.updateStatusBar(this.hasCurrentList(), newList.name);
+        this.view.updateToolbarButtons(this.hasCurrentList(), 
+                            this.confirmDialogOpen, this.tps.hasTransactionToDo(), this.tps.hasTransactionToUndo());
+    }   
 }

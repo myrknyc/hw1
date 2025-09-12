@@ -4,6 +4,7 @@ import PlaylistSongPrototype from './PlaylistSongPrototype.js';
 import CreateSong_Transaction from "./transactions/CreateSong_Transaction.js";
 import MoveSong_Transaction from "./transactions/MoveSong_Transaction.js";
 import RemoveSong_Transaction from "./transactions/RemoveSong_Transaction.js";
+import UpdateSong_Transaction from './transactions/UpdateSong_Transaction.js';
 import PlaylistBuilder from './PlaylistBuilder.js';
 
 /**
@@ -112,6 +113,15 @@ export default class PlaylisterModel {
                             this.confirmDialogOpen, this.tps.hasTransactionToDo(), this.tps.hasTransactionToUndo());
     }
 
+    addTransactionToUpdateSong(index, updatedSong)
+    {
+        let oldSong = this.getSong(index);
+        let transaction = new UpdateSong_Transaction(this, index, oldSong, updatedSong);
+        this.tps.processTransaction(transaction);
+        this.view.updateToolbarButtons(this.hasCurrentList(), 
+                            this.confirmDialogOpen, this.tps.hasTransactionToDo(), this.tps.hasTransactionToUndo());
+    }
+
     /**
      * Inserts the song argument into the playlist at index. Note, after being placed
      * this will rerendering the user interface to reflect the new song and will also
@@ -146,6 +156,15 @@ export default class PlaylisterModel {
         this.saveLists();
     }
 
+    updateSong(index, song) 
+    {
+        if (this.hasCurrentList() && index >= 0 && index < this.currentList.songs.length) {
+            this.currentList.songs[index] = song;
+            this.view.refreshSongCards(this.currentList);
+            this.saveLists();
+        }
+    }
+     
     /**
      * Accessor method for getting the index of the song being edited. This represents
      * the song edited via a modal.
@@ -312,8 +331,9 @@ export default class PlaylisterModel {
                     let songData = listData.songs[j];
                     let title = songData.title;
                     let artist = songData.artist;
-                    let youTubeId = songData.youTubeId;
-                    songs[j] = new PlaylistSongPrototype(title, artist, youTubeId);
+                    let year = songData.year;
+                    let youTubeId = songData.youTubeId; //
+                    songs[j] = new PlaylistSongPrototype(title, artist, year, youTubeId);
                 }
                 this.addNewList(listData.name, songs);
             }
@@ -521,7 +541,7 @@ export default class PlaylisterModel {
         this.selectList(newList); // select the list made     
         this.view.clearWorkspace(); 
         this.tps.clearAllTransactions();
-        this.saveLists; // save
+        this.saveLists(); // save
         this.view.updateStatusBar(this.hasCurrentList(), newList.name);
         this.view.updateToolbarButtons(this.hasCurrentList(), 
                             this.confirmDialogOpen, this.tps.hasTransactionToDo(), this.tps.hasTransactionToUndo());
@@ -537,15 +557,14 @@ export default class PlaylisterModel {
         for(let i=0; i<src.songs.length; i++)
         {
             const s = src.songs[i];
-            songs.push(new PlaylistSongPrototype(s.title, s.artist, s.youTubeId));
+            songs.push(new PlaylistSongPrototype(s.title, s.artist, s.year, s.youTubeId));
         }
 
         let name = src.name + " (Copy)";
-        const newList = this.addNewList(name, songs);
         this.selectList(newList); // select the list made     
         this.view.clearWorkspace(); 
         this.tps.clearAllTransactions();
-        this.saveLists; // save
+        this.saveLists(); // save
         this.view.updateStatusBar(this.hasCurrentList(), newList.name);
         this.view.updateToolbarButtons(this.hasCurrentList(), 
                             this.confirmDialogOpen, this.tps.hasTransactionToDo(), this.tps.hasTransactionToUndo());

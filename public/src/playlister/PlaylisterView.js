@@ -187,12 +187,17 @@ export default class PlaylisterView {
             artistSpan.class = "song-card-artist";
             artistSpan.innerHTML = song.artist;
 
+            let yearSpan = document.createElement("span");
+            yearSpan.class = "song-card-by";
+            yearSpan.innerHTML = " (" + song.year + ")";
+
             // PUT THE CONTENT INTO THE CARD
             let songNumber = document.createTextNode("" + (i + 1) + ". ");
             itemDiv.appendChild(songNumber);
             itemDiv.appendChild(youTubeLink);
             itemDiv.appendChild(bySpan);
             itemDiv.appendChild(artistSpan);
+            itemDiv.appendChild(yearSpan);
 
             // MAKE THE DELETE LIST BUTTON
             let deleteButton = document.createElement("input");

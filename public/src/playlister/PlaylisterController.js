@@ -1,3 +1,5 @@
+import PlaylistSongPrototype from "./PlaylistSongPrototype.js"; // for confirm
+
 /**
  * This class provides responses for all user interface interactions.
  * 
@@ -27,6 +29,8 @@ export default class PlaylisterController {
 
         // SETUP THE MODAL HANDLERS
         this.registerModalHandlers();
+
+        this.registerModalEnterKeyHandlers(); // for enter
     }
 
     /**
@@ -71,6 +75,27 @@ export default class PlaylisterController {
             editSongModal.classList.remove("is-visible");
         }
 
+        // respond to user confirming change
+        document.getElementById("edit-song-confirm-button").onclick = (event) =>
+        {
+            let editSongIndex = this.model.getEditSongIndex();
+            let title = document.getElementById("edit-song-modal-title-textfield").value;
+            let artist = document.getElementById("edit-song-modal-artist-textfield").value;
+            let year = document.getElementById("edit-song-modal-year-textfield").value;
+            let youTubeId = document.getElementById("edit-song-modal-youTubeId-textfield").value;
+
+            if (this.model.addTransactionToUpdateSong) 
+            {
+                let updatedSong = new PlaylistSongPrototype(title, artist, year, youTubeId);
+                this.model.addTransactionToUpdateSong(editSongIndex, updatedSong);
+            }
+
+            this.model.toggleConfirmDialogOpen();
+            let editSongModal = document.getElementById("edit-song-modal");
+            editSongModal.classList.remove("is-visible");
+
+        }
+
         // RESPOND TO THE USER CONFIRMING TO DELETE A PLAYLIST
         document.getElementById("delete-list-confirm-button").onclick = (event) => {
             // NOTE THAT WE SET THE ID OF THE LIST TO REMOVE
@@ -99,6 +124,28 @@ export default class PlaylisterController {
             deleteListModal.classList.remove("is-visible");
         }
     }
+
+    registerModalEnterKeyHandlers() 
+    {
+        let confirmButton = document.getElementById("edit-song-confirm-button");
+
+        document.getElementById("edit-song-modal-title-textfield").onkeydown = (event) => 
+            {
+                if (event.key === 'Enter') confirmButton.click();
+            };
+        document.getElementById("edit-song-modal-artist-textfield").onkeydown = (event) => 
+            {
+                if (event.key === 'Enter') confirmButton.click();
+            };
+        document.getElementById("edit-song-modal-year-textfield").onkeydown = (event) => 
+            {
+                if (event.key === 'Enter') confirmButton.click();
+            };
+        document.getElementById("edit-song-modal-youTubeId-textfield").onkeydown = (event) =>
+            {
+                if (event.key === 'Enter') confirmButton.click();
+            };
+}
 
     /**
      * This function specifies event handling for interactions with a
@@ -205,6 +252,7 @@ export default class PlaylisterController {
                 document.getElementById("edit-song-modal-title-textfield").value = song.title;
                 document.getElementById("edit-song-modal-artist-textfield").value = song.artist;
                 document.getElementById("edit-song-modal-youTubeId-textfield").value = song.youTubeId;
+                document.getElementById("edit-song-modal-year-textfield").value = song.year;
 
                 // OPEN UP THE MODAL
                 let editSongModal = document.getElementById("edit-song-modal");

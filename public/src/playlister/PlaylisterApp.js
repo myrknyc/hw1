@@ -58,6 +58,7 @@ export class PlaylisterApp {
                     modelToUpdate.addNewList(listData.name, songs);
                 }
             }
+            
         };
         xmlhttp.open("GET", jsonFilePath, true);
         xmlhttp.send();
